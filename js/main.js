@@ -10,7 +10,7 @@ const hx = (h) => { h = h.replace('#', ''); return [0, 2, 4].map((i) => parseInt
 const mix = (a, b, t) => { const A = hx(a), B = hx(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* هشت بخش جاده: کارهایی که انجمن انجام می‌دهد */
+/* هفت بخش جاده: کارهایی که انجمن انجام می‌دهد */
 const SEGS = [
   { key: 'مسابقات', bg: '#D7192F', fg: '#FFF4E2', side: '#8E0E20', sub: 'چالش‌های تخصصی هوش مصنوعی', cap: 'استعدادت را نشان بده', lab: 'مسابقات علمی بین‌دانشگاهی',
     chips: ['کگل', 'هکاتون', 'چالش ملی'], more: ['مدل‌سازی', 'بینایی ماشین', 'پردازش زبان'],
@@ -20,7 +20,7 @@ const SEGS = [
     chips: ['یادگیری ماشین', 'یادگیری عمیق', 'NLP'], more: ['بینایی ماشین', 'LLMها', 'علم داده'],
     ui: ['🧠', 'کارگاه بعدی', 'یادگیری عمیق'],
     moves: ['دوره‌های تخصصی یادگیری ماشین', 'کارگاه‌های یادگیری عمیق و شبکه‌های عصبی', 'پردازش زبان طبیعی و مدل‌های زبانی', 'بینایی ماشین و پردازش تصویر', 'کارگاه‌های پایتون برای هوش مصنوعی'] },
-  { key: 'کنفرانس‌ها', bg: '#1D5FB0', fg: '#FFF4E2', side: '#0E3566', sub: 'همایش‌های علمی و نشست‌ها', cap: 'با متخصصان هم‌صحبت شو', lab: 'همایش‌های علمی با حضور اساتید',
+  { key: 'تاک‌ها', bg: '#1D5FB0', fg: '#FFF4E2', side: '#0E3566', sub: 'همایش‌های علمی و نشست‌ها', cap: 'با متخصصان هم‌صحبت شو', lab: 'همایش‌های علمی با حضور اساتید',
     chips: ['اساتید', 'محققان', 'صنعت'], more: ['وبینار', 'پنل تخصصی', 'کارگاه'],
     ui: ['🎤', 'نشست بعدی', 'با حضور متخصصان'],
     moves: ['برگزاری همایش‌های علمی با حضور اساتید', 'نشست‌های تخصصی با محققان برجسته', 'وبینارهای آشنایی با فناوری‌های نوین', 'پنل‌های صنعت و دانشگاه', 'ارائه دستاوردهای پژوهشی اعضا'] },
@@ -32,10 +32,6 @@ const SEGS = [
     chips: ['پروژه', 'مقاله', 'همکاری'], more: ['اساتید', 'پژوهشگران', 'آزمایشگاه'],
     ui: ['🔬', 'پروژه جاری', 'در حال انجام'],
     moves: ['انجام پروژه‌های تحقیقاتی کاربردی', 'همکاری با اساتید و پژوهشگران', 'کار بر روی حوزه‌های نوین هوش مصنوعی', 'نگارش و ارائه مقالات علمی', 'تشکیل تیم‌های پژوهشی دانشجویی'] },
-  { key: 'دپارتمان‌ها', bg: '#C98A3D', fg: '#1E1412', side: '#7A4F1C', sub: 'شش دپارتمان تخصصی', cap: 'جای خودت را پیدا کن', lab: 'دپارتمان‌های تخصصی انجمن',
-    chips: ['آموزشی', 'رویداد', 'علمی'], more: ['بازدید', 'فرهنگی', 'تولید محتوا'],
-    ui: ['🗂️', 'دپارتمان‌ها', 'شش تیم فعال'],
-    moves: ['دپارتمان برنامه‌ریزی و آموزشی', 'دپارتمان رویداد و نشست‌ها', 'دپارتمان بازدید و ارتباطات صنعتی', 'دپارتمان فعالیت‌های فرهنگی', 'دپارتمان علمی و تولید محتوا'] },
   { key: 'بلاگ', bg: '#FFB3C4', fg: '#1E1412', side: '#B8667F', sub: 'تازه‌ترین مطالب آموزشی', cap: 'بخوان، یاد بگیر، بساز', lab: 'مقالات و نوشته‌های علمی',
     chips: ['آموزش', 'خبر', 'پژوهش'], more: ['مدل‌های زبانی', 'راهنما', 'تجربه'],
     ui: ['✍️', 'مقاله تازه', 'مدل‌های زبانی بزرگ'],
@@ -43,7 +39,7 @@ const SEGS = [
   { key: 'عضویت', bg: '#FFF4E2', fg: '#1E1412', side: '#C9B79C', sub: 'بخشی از انجمن ما باش', jam: true, lab: 'به جمع ما بپیوند',
     chips: ['دانشجو', 'علاقه‌مند', 'همکاری'], more: ['عضویت', 'داوطلبی', 'همکاری سازمانی'],
     ui: ['🤝', 'عضویت در انجمن', 'فرم ثبت‌نام'],
-    moves: ['ثبت‌نام در کارگاه‌ها و رویدادها', 'پیوستن به دپارتمان‌های تخصصی', 'همکاری در پروژه‌های پژوهشی', 'شرکت در مسابقات و چالش‌ها', 'همکاری سازمانی و حمایت از رویدادها'] }
+    moves: ['ثبت‌نام در کارگاه‌ها و رویدادها', 'همکاری در پروژه‌های پژوهشی', 'شرکت در مسابقات و چالش‌ها', 'همکاری سازمانی و حمایت از رویدادها'] }
 ];
 const NS = SEGS.length;
 
@@ -51,14 +47,14 @@ const NS = SEGS.length;
 const world = $('#world');
 const S = 3000, TILT = 66, SH = 1000;
 let W = 900;
-const GH = 12600 + (NS - 8) * 0;
+const GH = 12600 + (NS - 7) * 0;
 
 const tick = (y0, hh) => {
   let r = '';
   for (let y = Math.ceil(y0 / 100) * 100; y < y0 + hh; y += 100) {
     const maj = y % 500 === 0, o = y - y0;
     r += `<i class="${maj ? 'maj' : 'min'}" style="top:${o}px"></i>`;
-    if (maj && y >= -2000) r += `<b style="top:${o}px">${(y + 2000).toLocaleString('en-US')}</b>`;
+    if (maj && y >= -2000) r += `<b style="top:${o}px">${(y + 2000).toLocaleString('fa-IR')}</b>`;
   }
   return r;
 };
@@ -115,7 +111,7 @@ SEGS.forEach((s, k) => {
     <div class="sh-sub">${s.sub}</div>
     <ul class="chips">${s.chips.map((c) => `<li>${c}</li>`).join('')}</ul>
     <ul class="sh-list">${s.moves.slice(0, 4).map((m) => `<li>${m}</li>`).join('')}</ul>
-    <a class="go" href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>${s.jam ? 'عضو شو' : 'بیشتر بدان'}</a>
+    <a class="go" href="${s.jam ? '#join' : k < 3 ? '#events' : '#about'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>${s.jam ? 'عضو شو' : 'بیشتر بدان'}</a>
     <div class="ui"><span class="dot">${s.ui[0]}</span><span>${s.ui[1]}<small>${s.ui[2]}</small></span></div>
   </div>
   <div class="lip"></div>`;
@@ -128,7 +124,7 @@ SEGS.forEach((s, k) => {
   const gl = cream ? 'rgba(215,25,47,.32)' : dark ? 'rgba(255,244,226,.5)' : 'rgba(255,255,255,.9)';
   const mv = add('mv ' + (dark ? 'dark' : 'light'));
   mv.style.cssText = `--ink:${ink};--hi:${hi};--lt:${lt};--gl:${gl};width:840px`;
-  mv.innerHTML = `<p class="mk">${s.jam ? 'چه کارهایی می‌توانی با ما انجام دهی' : 'همه کارهایی که انجمن در ' + s.key + ' انجام می‌دهد'}</p><ol>${s.moves.map((m, i) => `<li><b>${String(i + 1).padStart(2, '0')}</b><span class="t">${m}</span></li>`).join('')}</ol>`;
+  mv.innerHTML = `<p class="mk">${s.jam ? 'چه کارهایی می‌توانی با ما انجام دهی' : 'همه کارهایی که انجمن در ' + s.key + ' انجام می‌دهد'}</p><ol>${s.moves.map((m, i) => `<li><b>${(i + 1).toLocaleString('fa-IR', { minimumIntegerDigits: 2 })}</b><span class="t">${m}</span></li>`).join('')}</ol>`;
   moves.push({ el: mv, y: yb + 1560, li: [...mv.querySelectorAll('.mk,li')].map((el) => ({ el })) });
 });
 
@@ -268,7 +264,6 @@ function frame() {
   });
 
   /* بخش در حال مطالعه */
-  document.documentElement.dataset.dbg = JSON.stringify({cam:Math.round(cam),seg:seg,tl:+tl.toFixed(2),tt:titles.map(t=>Math.round(t.y-cam)),sheet:sheets.map(s=>Math.round(s.y-cam))});
   let best = 1e9; sheets.forEach((sh, k) => { const dd = Math.abs(camFor(k) - cam - camOff); if (dd < best) { best = dd; seg = k; } });
 
   /* کروم */
