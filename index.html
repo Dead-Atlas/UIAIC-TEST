@@ -6,21 +6,25 @@
 <title>انجمن هوش مصنوعی دانشگاه اصفهان</title>
 <meta name="description" content="انجمن علمی هوش مصنوعی دانشگاه اصفهان — بستری برای یادگیری، پژوهش و همکاری دانشجویان علاقه‌مند به هوش مصنوعی؛ از کارگاه‌های تخصصی تا رقابت‌های ملی.">
 <meta name="theme-color" content="#D7192F">
-<link rel="icon" href="assets/colored-logo.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="icon" href="assets/uiaic-mark.png" type="image/png">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/boost.css">
 </head>
 <body>
+<div class="loader" id="loader" role="status" aria-label="در حال بارگذاری">
+  <div class="ld-logo"><i></i><i></i><img src="assets/uiaic-mark.png" alt=""><img class="fill" src="assets/uiaic-mark.png" alt=""></div>
+  <b>انجمن هوش مصنوعی</b><span id="ldn">۰٪</span>
+</div>
+<noscript><style>.loader{display:none}</style></noscript>
+<script src="js/loader.js"></script>
 
-<nav class="nav" aria-label="انجمن هوش مصنوعی دانشگاه اصفهان">
-  <img class="pic" src="assets/colored-logo.png" alt="لوگوی انجمن هوش مصنوعی دانشگاه اصفهان" width="34" height="34">
+<a class="skip" href="#about">رد شدن از انیمیشن</a>
+<nav class="nav" aria-label="منوی اصلی">
+  <a class="logo" href="#run"><img class="pic" src="assets/uiaic-mark.png" alt="صفحه اول" width="34" height="34"></a>
   <span class="brand">انجمن هوش مصنوعی<small>دانشگاه اصفهان</small></span>
-  <a class="hide-m" href="#about">درباره انجمن</a>
-  <a class="hide-m" href="#about">رویدادها</a>
-  <a class="hide-m" href="#about">دپارتمان‌ها</a>
-  <a class="hire" href="#about">عضویت</a>
+  <div class="links" id="links"><a href="#about">درباره</a><a href="#events">رویدادها</a><a href="#faq">سؤال‌ها</a></div>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">منو</button>
+  <a class="hire" href="#join">عضویت</a>
 </nav>
 
 <main>
@@ -35,7 +39,7 @@
     <div class="hill" id="hill" aria-hidden="true"></div>
     <div class="dock" id="dock">
       <div class="cta">
-        <a class="big" href="#about">
+        <a class="big" href="#join">
           <span class="hand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M10 10V4.5a1.5 1.5 0 0 1 3 0V10"/><path d="M13 10V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M16 12V8.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.8-2.4L4 14.5a1.6 1.6 0 0 1 2.5-2L8 14"/></svg></span>
           <span class="lbl"><b>عضو شو</b><b>بزن بریم</b></span>
           <span class="arr">←</span>
@@ -49,7 +53,7 @@
       <h2>آماده‌ای برای <em>شروع؟</em></h2>
       <p class="goal" id="goal"></p>
       <div class="cta" id="endcta">
-        <a class="big" href="mailto:info@uiaic.ir">
+        <a class="big" href="#join">
           <span class="hand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M10 10V4.5a1.5 1.5 0 0 1 3 0V10"/><path d="M13 10V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M16 12V8.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.8-2.4L4 14.5a1.6 1.6 0 0 1 2.5-2L8 14"/></svg></span>
           <span class="lbl"><b>عضو شو</b><b>بزن بریم</b></span>
           <span class="arr">←</span>
@@ -58,7 +62,7 @@
       <p class="note">همین حالا به جمع ما بپیوند و مسیر یادگیری‌ات را شروع کن. <a href="#about">بیشتر بدان</a></p>
       <footer class="endfoot">
         <span>انجمن هوش مصنوعی دانشگاه اصفهان</span>
-        <nav aria-label="لینک‌های پایانی"><a href="#about">درباره ما</a><a href="#about">رویدادها</a><a href="#about">ارتباط با ما</a></nav>
+        <nav aria-label="لینک‌های پایانی"><a href="#about">درباره ما</a><a href="#events">رویدادها</a><a href="https://zil.ink/uiai-community" target="_blank" rel="noopener">ارتباط با ما</a></nav>
         <span>ساخته‌شده با ❤</span>
       </footer>
     </div>
@@ -69,16 +73,15 @@
 <section class="about" id="about" aria-labelledby="about-h">
   <div class="box">
     <h2 id="about-h">انجمن هوش مصنوعی چه می‌کند؟</h2>
-    <p class="lead rv" style="--n:1">انجمن علمی هوش مصنوعی دانشگاه اصفهان بستری علمی برای رشد، یادگیری و همکاری دانشجویان علاقه‌مند به هوش مصنوعی است. از برگزاری کارگاه‌های آموزشی و کنفرانس‌های علمی تا همکاری با صنعت و انجام پروژه‌های پژوهشی، اعضای انجمن در محیطی پویا و خلاق رشد می‌کنند. <strong>هر برنامه‌ای با همفکری و تایید اعضا شکل می‌گیرد.</strong></p>
+    <p class="lead rv" style="--n:1">انجمن علمی هوش مصنوعی دانشگاه اصفهان بستری علمی برای رشد، یادگیری و همکاری دانشجویان علاقه‌مند به هوش مصنوعی است. از برگزاری کارگاه‌های آموزشی و تاک‌های علمی تا همکاری با صنعت و انجام پروژه‌های پژوهشی، اعضای انجمن در محیطی پویا و خلاق رشد می‌کنند. <strong>هر برنامه‌ای با همفکری و تایید اعضا شکل می‌گیرد.</strong></p>
     <ul class="wd">
       <li class="rv" style="--n:2"><a href="#top" data-i="0" style="--bg:#D7192F;--fg:#FFF4E2;--side:#8E0E20"><i>۰۱</i><em aria-hidden="true">←</em><b>مسابقات</b><span>برگزاری چالش‌های تخصصی هوش مصنوعی و مسابقات علمی بین‌دانشگاهی برای کشف استعدادها.</span></a></li>
       <li class="rv" style="--n:3"><a href="#top" data-i="1" style="--bg:#5A2A70;--fg:#FFF4E2;--side:#2E1240"><i>۰۲</i><em aria-hidden="true">←</em><b>کارگاه‌ها</b><span>دوره‌های تخصصی یادگیری ماشین، پردازش زبان طبیعی، بینایی ماشین و یادگیری عمیق.</span></a></li>
-      <li class="rv" style="--n:4"><a href="#top" data-i="2" style="--bg:#1D5FB0;--fg:#FFF4E2;--side:#0E3566"><i>۰۳</i><em aria-hidden="true">←</em><b>کنفرانس‌ها</b><span>برگزاری همایش‌های علمی با حضور اساتید، محققان برجسته و متخصصان صنعت هوش مصنوعی.</span></a></li>
+      <li class="rv" style="--n:4"><a href="#top" data-i="2" style="--bg:#1D5FB0;--fg:#FFF4E2;--side:#0E3566"><i>۰۳</i><em aria-hidden="true">←</em><b>تاک‌ها</b><span>برگزاری همایش‌های علمی با حضور اساتید، محققان برجسته و متخصصان صنعت هوش مصنوعی.</span></a></li>
       <li class="rv" style="--n:5"><a href="#top" data-i="3" style="--bg:#F28C1B;--fg:#1E1412;--side:#9A5200"><i>۰۴</i><em aria-hidden="true">←</em><b>بازدیدها</b><span>بازدید از مراکز تحقیقاتی پیشرو، شرکت‌های فناوری و آزمایشگاه‌های پیشرفته هوش مصنوعی کشور.</span></a></li>
       <li class="rv" style="--n:6"><a href="#top" data-i="4" style="--bg:#1F7A3A;--fg:#FFF4E2;--side:#0E4420"><i>۰۵</i><em aria-hidden="true">←</em><b>پژوهش</b><span>انجام پروژه‌های تحقیقاتی و همکاری با اساتید و پژوهشگران در حوزه‌های نوین هوش مصنوعی.</span></a></li>
-      <li class="rv" style="--n:7"><a href="#top" data-i="5" style="--bg:#C98A3D;--fg:#1E1412;--side:#7A4F1C"><i>۰۶</i><em aria-hidden="true">←</em><b>دپارتمان‌ها</b><span>دپارتمان‌های تخصصی آموزشی، رویداد، بازدید، فرهنگی، علمی و تولید محتوا.</span></a></li>
-      <li class="rv" style="--n:8"><a href="#top" data-i="6" style="--bg:#FFB3C4;--fg:#1E1412;--side:#B8667F"><i>۰۷</i><em aria-hidden="true">←</em><b>بلاگ</b><span>آخرین مطالب آموزشی و پژوهشی اعضای انجمن را بخوانید و با ما هم‌قدم شوید.</span></a></li>
-      <li class="rv" style="--n:9"><a href="#top" data-i="7" style="--bg:#1E1412;--fg:#FFF4E2;--side:#000000"><i>۰۸</i><em aria-hidden="true">←</em><b>عضویت</b><span>اگر دانشجوی علاقه‌مند به هوش مصنوعی هستید، به انجمن بپیوندید و در فعالیت‌های ما شریک شوید.</span></a></li>
+      <li class="rv" style="--n:8"><a href="#top" data-i="5" style="--bg:#FFB3C4;--fg:#1E1412;--side:#B8667F"><i>۰۶</i><em aria-hidden="true">←</em><b>بلاگ</b><span>آخرین مطالب آموزشی و پژوهشی اعضای انجمن را بخوانید و با ما هم‌قدم شوید.</span></a></li>
+      <li class="rv" style="--n:9"><a href="#top" data-i="6" style="--bg:#1E1412;--fg:#FFF4E2;--side:#000000"><i>۰۷</i><em aria-hidden="true">←</em><b>عضویت</b><span>اگر دانشجوی علاقه‌مند به هوش مصنوعی هستید، به انجمن بپیوندید و در فعالیت‌های ما شریک شوید.</span></a></li>
     </ul>
     <div class="duo">
       <div class="pan rv" style="--n:10">
@@ -94,33 +97,81 @@
           <li>تلگرام</li><li>اینستاگرام</li><li>ایمیل</li>
         </ul>
         <p>با ما در ارتباط باش تا از رویدادها و کارگاه‌های پیش‌رو باخبر شوی؛ اعضای انجمن در محیطی پویا و خلاق در کنار هم رشد می‌کنند.</p>
-        <a class="abgo" href="mailto:info@uiaic.ir">ارتباط با ما</a>
+        <a class="abgo" href="mailto:uiaicommunity1400@gmail.com">ارتباط با ما</a>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="site-foot">
-  <div class="box">
-    <img src="assets/colored-logo.png" alt="انجمن هوش مصنوعی دانشگاه اصفهان" width="56" height="56" loading="lazy">
-    <nav aria-label="پاورقی">
-      <a href="#about">درباره انجمن</a>
-      <a href="#about">رویدادها</a>
-      <a href="#about">دپارتمان‌ها</a>
-      <a href="#about">بلاگ</a>
-      <a href="#about">ارتباط با ما</a>
-    </nav>
-    <p>انجمن علمی هوش مصنوعی دانشگاه اصفهان — بستری علمی برای رشد، یادگیری و همکاری دانشجویان علاقه‌مند به هوش مصنوعی.</p>
+<section class="sec events" id="events"><div class="box"><h2>رویدادهای پیش‌رو</h2><ul><li><span>کارگاه</span><b>کارگاه آشنایی با یادگیری ماشین</b><time>تاریخ: به‌زودی</time></li><li><span>مسابقه</span><b>چالش مدل‌سازی داده</b><time>تاریخ: به‌زودی</time></li><li><span>نشست</span><b>گفت‌وگو با متخصصان صنعت</b><time>تاریخ: به‌زودی</time></li></ul></div></section>
+<section class="sec faq" id="faq"><div class="box"><h2>سؤال‌های پرتکرار</h2><details><summary>برای عضویت باید هوش مصنوعی بلد باشم؟</summary><p>نه. علاقه و وقت گذاشتن برای یادگیری کافی است.</p></details><details><summary>فقط دانشجوهای کامپیوتر می‌توانند عضو شوند؟</summary><p>انجمن برای دانشجویان علاقه‌مند به هوش مصنوعی است. شرایط دقیق رشته‌ها را از ما بپرسید.</p></details><details><summary>چطور از رویدادها باخبر شوم؟</summary><p>از راه کانال‌های ارتباطی انجمن و همین صفحه.</p></details></div></section>
+<section class="sec join" id="join"><div class="box"><h2>به ما بپیوند</h2>
+<form id="joinf"><label>نام و نام خانوادگی<input name="n" required autocomplete="name"></label><label>رشته و سال ورود<input name="m" required></label><label>چرا می‌خواهی عضو شوی؟<textarea name="w" rows="3"></textarea></label><button type="submit">ساخت ایمیل درخواست</button><p id="joinmsg" role="status">با زدن دکمه، برنامه ایمیل باز می‌شود و خودت پیام را می‌فرستی.</p></form></div></section>
+
+<footer class="nf">
+  <div class="nf-play">
+
+  <div class="nf-stage"><canvas id="net" aria-hidden="true"></canvas></div>
+  <div class="nf-ui">
+    <h2>هر چی توی ذهنته بنویس؛ ما یادش می‌گیریم.</h2>
+    <form id="nfform"><input id="nfin" maxlength="18" placeholder="مثلاً اسم خودت" aria-label="کلمه دلخواه"><button>آموزش بده</button></form>
+    <p class="nf-loss">فاصله تا هدف: <b id="nfloss">۱۰۰٪</b></p>
+    <a class="nf-join" href="#join">عضو انجمن شو</a>
+    <p class="nf-tip">روی ذره‌ها بکش و نقاشی کن.</p>
+  </div>
+  </div>
+  <div class="nf-info">
+    <div class="nf-wrap">
+      <div class="nf-social">
+        <div><h3>از رویدادها جا نمان</h3><p>کارگاه‌ها، مسابقه‌ها و خبرهای انجمن را دنبال کن.</p></div>
+        <ul>
+          <li><a href="https://t.me/uiai_community" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 4.5 3.5L21 4Z"/><path d="m9 13.5 8-6.5"/></svg><b>کانال تلگرام</b></a></li>
+          <li><a href="https://t.me/UIAI_Community_admin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-2v-6h4M4 13h4v6H6a2 2 0 0 1-2-2Z"/></svg><b>پشتیبانی</b></a></li>
+          <li><a href="mailto:uiaicommunity1400@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><b>ایمیل</b></a></li>
+          <li><a href="https://zil.ink/uiai-community" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-6-5.5l-1 1M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 6 5.5l1-1"/></svg><b>همه صفحه‌های ما</b></a></li>
+        </ul>
+      </div>
+
+      <div class="nf-grid">
+        <div class="nf-brand">
+          <div class="nf-logos"><img src="assets/uiaic-mark.png" alt="نشان انجمن هوش مصنوعی" width="68" height="68" loading="lazy"><img src="assets/ui-badge.png" alt="نشان دانشگاه اصفهان" width="68" height="68" loading="lazy"></div>
+          <h3>انجمن علمی هوش مصنوعی</h3>
+          <p>دانشکده مهندسی کامپیوتر، دانشگاه اصفهان. بستری برای یادگیری، پژوهش و همکاری دانشجویان علاقه‌مند به هوش مصنوعی.</p>
+          <a class="nf-cta" href="#join">عضویت در انجمن ←</a>
+        </div>
+        <nav aria-labelledby="nf-quick"><h4 id="nf-quick">دسترسی سریع</h4>
+          <a href="#about">درباره انجمن</a><a href="#events">رویدادها</a><a href="#faq">سؤال‌های پرتکرار</a><a href="#join">فرم عضویت</a>
+        </nav>
+        <nav aria-labelledby="nf-links"><h4 id="nf-links">پیوندهای مفید</h4>
+          <a href="https://ui.ac.ir" target="_blank" rel="noopener">دانشگاه اصفهان ↗</a>
+          <a href="https://ris.ui.ac.ir" target="_blank" rel="noopener">سامانه پژوهشی دانشگاه ↗</a>
+        </nav>
+        <div class="nf-contact"><h4>ارتباط با ما</h4>
+          <address>
+            <p><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>اصفهان، میدان آزادی، دانشگاه اصفهان، دانشکده مهندسی کامپیوتر<br>کد پستی: ۸۱۷۴۶۷۳۴۴۱</span></p>
+            <p><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:uiaicommunity1400@gmail.com" dir="ltr">uiaicommunity1400@gmail.com</a></p>
+            <p><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6 2.5L11.5 20l3-4.5 4.5 3.5L21 4Z"/><path d="m9 13.5 8-6.5"/></svg><a href="https://t.me/uiai_community" target="_blank" rel="noopener" dir="ltr">@uiai_community</a></p>
+            <p><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-2v-6h4M4 13h4v6H6a2 2 0 0 1-2-2Z"/></svg><span>پشتیبانی: <a href="https://t.me/UIAI_Community_admin" target="_blank" rel="noopener" dir="ltr">@UIAI_Community_admin</a></span></p>
+          </address>
+          <a class="nf-map" href="https://www.google.com/maps/search/?api=1&amp;query=University+of+Isfahan" target="_blank" rel="noopener">مشاهده روی نقشه ↗</a>
+        </div>
+      </div>
+
+      <div class="nf-end">
+        <span>© ۱۴۰۵ انجمن علمی هوش مصنوعی دانشگاه اصفهان</span>
+        <button type="button" class="nf-wake" id="nfwake">یه چیزی این‌جا خوابه؛ بازم اسکرول کن<i id="nfbar"></i></button>
+        <a href="#run">برگشت به بالا ↑</a>
+      </div>
+      <div class="nf-mark" aria-hidden="true" dir="ltr"><canvas></canvas></div>
+    </div>
   </div>
 </footer>
 
-<nav class="legalbar" id="legalbar" aria-label="درباره و قوانین">
-  <a href="#about">انجمن کیست؟</a>
-  <a href="#about">عضویت</a>
-  <a href="#about">ارتباط با ما</a>
-</nav>
-
 <script src="js/main.js"></script>
+<script src="js/extra.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/mark.js"></script>
+<script src="js/boost.js"></script>
 </body>
 </html>
 
